@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2-Minute Survey — Help Shape DronaMate AI</title>
+  <meta name="description" content="Share how you train and track your game today to help DronaMate prioritize AI video analysis and dashboard features for V1.0.">
+  <meta property="og:title" content="Help Shape DronaMate AI — 2-Minute Survey">
+  <meta property="og:description" content="Tell us your role, video recording habits, and AI priorities to shape DronaMate's upcoming release.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/dashboard-exemplar.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/images/dronamate-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="DronaMate Home">
+        <img src="assets/images/dronamate-logo.png" alt="DronaMate — Your training partner" width="1104" height="953" class="brand-logo">
+        <span class="brand-text" aria-hidden="true">
+          <strong>Drona<span>Mate</span></strong>
+          <small>Your training partner</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="preview.html" class="nav-link">Preview</a>
+        <a href="survey.html" class="nav-link" aria-current="page">Survey</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="survey.html" class="btn btn--primary btn--sm header-cta">Take Survey</a>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <a href="index.html" class="brand-link" aria-label="DronaMate Home">
+        <img src="assets/images/dronamate-logo.png" alt="DronaMate" width="1104" height="953" class="brand-logo">
+        <span class="brand-text" aria-hidden="true"><strong>Drona<span>Mate</span></strong></span>
+      </a>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="Mobile primary navigation">
+      <a href="index.html" class="drawer-link">Home</a>
+      <a href="about.html" class="drawer-link">About</a>
+      <a href="features.html" class="drawer-link">Features</a>
+      <a href="preview.html" class="drawer-link">Preview</a>
+      <a href="survey.html" class="drawer-link" aria-current="page">Survey</a>
+      <a href="contact.html" class="drawer-link">Contact</a>
+    </nav>
+    <div class="drawer-footer">
+      <a href="survey.html" class="btn btn--primary">Take Survey</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- Header Band -->
+    <section class="page-band">
+      <div class="container">
+        <span class="pill">2-Minute Survey</span>
+        <h1>Help Shape DronaMate AI</h1>
+        <p class="lead">Share how you train and track your game today so we build the most useful AI video analysis and dashboard tools first.</p>
+      </div>
+    </section>
+
+    <!-- Survey Card Section -->
+    <section class="section">
+      <div class="container">
+        <div class="survey-shell">
+          <div class="survey-card">
+            <!-- Progress Bar -->
+            <div id="survey-progress" class="survey-progress">
+              <div class="progress-meta">
+                <span id="progress-step-label" class="progress-step-label" aria-live="polite">Step 1 of 3</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="progress-fill" class="progress-fill"></div>
+              </div>
+              <ol class="progress-labels" aria-label="Survey steps">
+                <li class="progress-item is-active" aria-current="step">
+                  <span class="progress-badge" aria-hidden="true">1</span>
+                  <span>About You</span>
+                </li>
+                <li class="progress-item">
+                  <span class="progress-badge" aria-hidden="true">2</span>
+                  <span>Video &amp; Stats</span>
+                </li>
+                <li class="progress-item">
+                  <span class="progress-badge" aria-hidden="true">3</span>
+                  <span>AI Priorities</span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- 3-Step Form -->
+            <form id="dronamate-survey-form" novalidate>
+              <!-- Spam Honeypot -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="website_url">Leave this field empty</label>
+                <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+              </div>
+
+              <!-- STEP 1: About You -->
+              <section class="survey-step" data-step="1" aria-labelledby="step-1-heading">
+                <h2 id="step-1-heading" class="step-heading">1. About You</h2>
+                <p class="step-desc">Your role customizes the next step so we only ask relevant questions.</p>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="full_name" class="field-label">Full Name<span class="req-star" aria-hidden="true">*</span></label>
+                    <input type="text" id="full_name" name="full_name" class="input" required minlength="2" autocomplete="name" placeholder="Enter your full name" aria-describedby="err-full_name">
+                    <div id="err-full_name" class="field-error" role="alert"></div>
+                  </div>
+
+                  <div class="field">
+                    <label for="contact" class="field-label">Email Address or WhatsApp Number<span class="req-star" aria-hidden="true">*</span></label>
+                    <input type="text" id="contact" name="contact" class="input" required autocomplete="email" placeholder="you@example.com or +91 98765 43210" aria-describedby="err-contact">
+                    <div id="err-contact" class="field-error" role="alert"></div>
+                  </div>
+                </div>
+
+                <fieldset class="fieldset-clean" aria-describedby="err-role">
+                  <legend class="field-legend">Primary Role<span class="req-star" aria-hidden="true">*</span></legend>
+                  <div class="pill-group">
+                    <div class="choice-pill">
+                      <input type="radio" id="role-batsman" name="role" value="Batsman">
+                      <label for="role-batsman">Batsman</label>
+                    </div>
+                    <div class="choice-pill">
+                      <input type="radio" id="role-bowler" name="role" value="Bowler">
+                      <label for="role-bowler">Bowler</label>
+                    </div>
+                    <div class="choice-pill">
+                      <input type="radio" id="role-allrounder" name="role" value="All-Rounder">
+                      <label for="role-allrounder">All-Rounder</label>
+                    </div>
+                    <div class="choice-pill">
+                      <input type="radio" id="role-coach" name="role" value="Coach / Academy">
+                      <label for="role-coach">Coach / Academy</label>
+                    </div>
+                    <div class="choice-pill">
+                      <input type="radio" id="role-parent" name="role" value="Parent / Other">
+                      <label for="role-parent">Parent / Other</label>
+                    </div>
+                  </div>
+                  <div id="err-role" class="field-error" role="alert"></div>
+                </fieldset>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="level" class="field-label">Playing / Coaching Level</label>
+                    <select id="level" name="level" class="select">
+                      <option value="">Select level (optional)</option>
+                      <option value="Beginner / School">Beginner / School</option>
+                      <option value="Club">Club</option>
+                      <option value="District">District</option>
+                      <option value="State">State</option>
+                      <option value="National">National</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="city_or_club" class="field-label">City, Club, or Academy</label>
+                    <input type="text" id="city_or_club" name="city_or_club" class="input" placeholder="e.g., City, Club, or Academy name">
+                  </div>
+                </div>
+              </section>
+
+              <!-- STEP 2: Current Video & Stats Habits (Conditional Branching) -->
+              <section class="survey-step" data-step="2" aria-labelledby="step-2-heading" hidden>
+                <h2 id="step-2-heading" class="step-heading">2. Video &amp; Stats Habits</h2>
+                <p class="step-desc">Tell us how you capture footage and keep track of performance right now.</p>
+
+                <fieldset class="fieldset-clean" aria-describedby="err-video_recording_habit">
+                  <legend class="field-legend">How often do you record training or match videos?<span class="req-star" aria-hidden="true">*</span></legend>
+                  <div class="option-grid">
+                    <label class="option-card">
+                      <input type="radio" name="video_recording_habit" value="Never">
+                      <span>Never</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="video_recording_habit" value="Occasionally on phone">
+                      <span>Occasionally on phone</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="video_recording_habit" value="Regularly on phone">
+                      <span>Regularly on phone</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="video_recording_habit" value="Camera / academy setup">
+                      <span>Camera / academy setup</span>
+                    </label>
+                  </div>
+                  <div id="err-video_recording_habit" class="field-error" role="alert"></div>
+                </fieldset>
+
+                <fieldset class="fieldset-clean">
+                  <legend class="field-legend">How do you currently track stats &amp; feedback? (Select all that apply)</legend>
+                  <div class="option-grid">
+                    <label class="option-card">
+                      <input type="checkbox" name="current_tracking" value="Memory / paper">
+                      <span>Memory / paper</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="checkbox" name="current_tracking" value="Coach verbal feedback">
+                      <span>Coach verbal feedback</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="checkbox" name="current_tracking" value="WhatsApp / Excel">
+                      <span>WhatsApp / Excel</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="checkbox" name="current_tracking" value="Scoring apps (e.g., CricHeroes)">
+                      <span>Scoring apps (e.g., CricHeroes)</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="checkbox" name="current_tracking" value="Don't track consistently">
+                      <span>Don't track consistently</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <!-- Branch A: Player / Parent Roles -->
+                <div id="branch-player" class="branch-box">
+                  <span class="branch-badge">Player &amp; Parent Focus</span>
+                  <fieldset class="fieldset-clean" style="margin-bottom: 0;">
+                    <legend class="field-legend">Which AI outputs would help you most? (Select all that apply)</legend>
+                    <div class="option-grid">
+                      <label class="option-card">
+                        <input type="checkbox" name="desired_ai_outputs" value="Batting stance &amp; swing analysis">
+                        <span>Batting stance &amp; swing analysis</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="checkbox" name="desired_ai_outputs" value="Bowling action &amp; release angle">
+                        <span>Bowling action &amp; release angle</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="checkbox" name="desired_ai_outputs" value="Shot / ball-zone breakdown">
+                        <span>Shot / ball-zone breakdown</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="checkbox" name="desired_ai_outputs" value="Ball-speed / trajectory estimates">
+                        <span>Ball-speed / trajectory estimates</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="checkbox" name="desired_ai_outputs" value="Personalized AI training &amp; diet plans">
+                        <span>Personalized AI training &amp; diet plans</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="checkbox" name="desired_ai_outputs" value="Season trend graphs">
+                        <span>Season trend graphs</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <!-- Branch B: Coach / Academy Role -->
+                <div id="branch-coach" class="branch-box" hidden>
+                  <span class="branch-badge">Coach &amp; Academy Focus</span>
+                  <fieldset class="fieldset-clean">
+                    <legend class="field-legend">Approximate squad size</legend>
+                    <div class="pill-group">
+                      <div class="choice-pill">
+                        <input type="radio" id="squad-1" name="squad_size" value="1–15">
+                        <label for="squad-1">1&ndash;15</label>
+                      </div>
+                      <div class="choice-pill">
+                        <input type="radio" id="squad-2" name="squad_size" value="16–40">
+                        <label for="squad-2">16&ndash;40</label>
+                      </div>
+                      <div class="choice-pill">
+                        <input type="radio" id="squad-3" name="squad_size" value="41–100">
+                        <label for="squad-3">41&ndash;100</label>
+                      </div>
+                      <div class="choice-pill">
+                        <input type="radio" id="squad-4" name="squad_size" value="100+">
+                        <label for="squad-4">100+</label>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="fieldset-clean" style="margin-bottom: 0;">
+                    <legend class="field-legend">Biggest academy bottlenecks (Select all that apply)</legend>
+                    <div class="option-grid">
+                      <label class="option-card">
+                        <input type="checkbox" name="academy_bottleneck" value="Manual video review takes too long">
+                        <span>Manual video review takes too long</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="checkbox" name="academy_bottleneck" value="No standardized stats per player">
+                        <span>No standardized stats per player</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="checkbox" name="academy_bottleneck" value="Hard to show visual progress to parents">
+                        <span>Hard to show visual progress to parents</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="checkbox" name="academy_bottleneck" value="Tracking player consistency across seasons">
+                        <span>Tracking player consistency across seasons</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                </div>
+              </section>
+
+              <!-- STEP 3: AI Priorities & Beta Access -->
+              <section class="survey-step" data-step="3" aria-labelledby="step-3-heading" hidden>
+                <h2 id="step-3-heading" class="step-heading">3. AI Priorities &amp; Beta Access</h2>
+                <p class="step-desc">Final step &mdash; tell us how you prefer to upload clips and share any specific wish list.</p>
+
+                <fieldset class="fieldset-clean" aria-describedby="err-preferred_upload_flow">
+                  <legend class="field-legend">Preferred video upload flow<span class="req-star" aria-hidden="true">*</span></legend>
+                  <div class="option-grid option-grid--3">
+                    <label class="option-card">
+                      <input type="radio" name="preferred_upload_flow" value="Short practice clips (10–30s)">
+                      <span>Short practice clips (10&ndash;30s)</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="preferred_upload_flow" value="Full match highlights">
+                      <span>Full match highlights</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="preferred_upload_flow" value="Coach-managed academy uploads">
+                      <span>Coach-managed academy uploads</span>
+                    </label>
+                  </div>
+                  <div id="err-preferred_upload_flow" class="field-error" role="alert"></div>
+                </fieldset>
+
+                <fieldset class="fieldset-clean">
+                  <legend class="field-legend">Pricing comfort</legend>
+                  <div class="pill-group">
+                    <div class="choice-pill">
+                      <input type="radio" id="price-free" name="pricing_comfort" value="Free tier only">
+                      <label for="price-free">Free tier only</label>
+                    </div>
+                    <div class="choice-pill">
+                      <input type="radio" id="price-99" name="pricing_comfort" value="₹99–₹199/mo">
+                      <label for="price-99">&#8377;99&ndash;&#8377;199/mo</label>
+                    </div>
+                    <div class="choice-pill">
+                      <input type="radio" id="price-200" name="pricing_comfort" value="₹200–₹499/mo">
+                      <label for="price-200">&#8377;200&ndash;&#8377;499/mo</label>
+                    </div>
+                    <div class="choice-pill">
+                      <input type="radio" id="price-academy" name="pricing_comfort" value="Academy-paid plan">
+                      <label for="price-academy">Academy-paid plan</label>
+                    </div>
+                    <div class="choice-pill">
+                      <input type="radio" id="price-unsure" name="pricing_comfort" value="Unsure yet">
+                      <label for="price-unsure">Unsure yet</label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="open_feedback" class="field-label">What is the #1 flaw or stat you wish an AI could spot in your game?</label>
+                  <textarea id="open_feedback" name="open_feedback" class="textarea" maxlength="1000" placeholder="Optional — share a specific batting, bowling, or coaching challenge..."></textarea>
+                  <div id="feedback-char-count" class="char-count">0 / 1000</div>
+                </div>
+
+                <label class="consent-row">
+                  <input type="checkbox" id="beta_opt_in" name="beta_opt_in">
+                  <span>Keep me posted for early beta access to DronaMate AI</span>
+                </label>
+
+                <div class="consent-row">
+                  <input type="checkbox" id="privacy_consent" name="privacy_consent" aria-describedby="err-privacy_consent">
+                  <span>
+                    <label for="privacy_consent">I agree to the Privacy Policy regarding my survey responses.<span class="req-star" aria-hidden="true">*</span></label>
+                    <button type="button" class="inline-link-btn" data-open-modal="privacy" style="margin-left: 4px;">Read Privacy Policy</button>
+                  </span>
+                </div>
+                <div id="err-privacy_consent" class="field-error" role="alert"></div>
+                <div id="err-submit" class="field-error" role="alert"></div>
+              </section>
+
+              <!-- Form Navigation Controls -->
+              <div class="survey-actions">
+                <button type="button" id="btn-prev" class="btn btn--ghost" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  Back
+                </button>
+                <div class="btn-next-group">
+                  <button type="button" id="btn-next" class="btn btn--navy">
+                    Next Step
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                  <button type="submit" id="btn-submit" class="btn btn--primary" hidden>Submit Survey</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Thank-You Confirmation State -->
+            <div id="survey-thank-you" class="thank-you-card" hidden>
+              <div class="success-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h2>Thank You for Sharing Your Feedback!</h2>
+              <p id="live-confirm-note">Your response has been recorded and will help shape DronaMate AI and our upcoming V1.0 dashboard.</p>
+              <p>Your insights help Dronamate Private Limited build practical video analysis and performance tracking tools around real athlete and coach workflows.</p>
+              <div class="btn-group">
+                <button type="button" id="btn-copy-link" class="btn btn--navy">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Survey Link
+                </button>
+                <button type="button" id="btn-reset-survey" class="btn btn--outline">Submit Another Response</button>
+              </div>
+              <p id="copy-link-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Dronamate Private Limited | Your training partner.</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="survey.html">Survey</a>
+        <a href="contact.html">Contact</a>
+        <button type="button" data-open-modal="privacy">Privacy Policy</button>
+        <button type="button" data-open-modal="terms">Terms of Service</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <dialog id="modal-privacy" class="legal-modal" aria-labelledby="modal-privacy-title">
+    <div class="modal-header">
+      <h2 id="modal-privacy-title">Privacy Policy (Pre-Launch Notice)</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close Privacy Policy dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Effective Date:</strong> Pre-Launch Phase (2026) &bull; <strong>Entity:</strong> Dronamate Private Limited</p>
+      <h3>1. What We Collect</h3>
+      <p>When you voluntarily submit the DronaMate pre-launch survey, we collect only the details you choose to share, including your name, contact detail (email address or WhatsApp number), sport role, playing level, and training feedback.</p>
+      <h3>2. How We Use Your Responses</h3>
+      <ul>
+        <li>To understand athlete, coach, and academy workflows and prioritize DronaMate V1.0 features.</li>
+        <li>To improve the design of our upcoming performance dashboard and AI video analysis engine.</li>
+        <li>To contact you about early beta access <strong>only</strong> if you explicitly opt in.</li>
+      </ul>
+      <h3>3. Data Protection &amp; Sharing</h3>
+      <p>Dronamate Private Limited does <strong>not</strong> sell, rent, or trade your personal survey responses to third-party advertisers or data brokers. Access is restricted to authorized team members working directly on product development.</p>
+      <h3>4. Updates &amp; Deletion Requests</h3>
+      <p>This notice applies to our pre-launch informational site. A full platform privacy policy will be published prior to public product launch. Verified direct contact channels will be listed on the Contact page when active.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn--navy btn--sm" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <!-- Terms of Service Modal -->
+  <dialog id="modal-terms" class="legal-modal" aria-labelledby="modal-terms-title">
+    <div class="modal-header">
+      <h2 id="modal-terms-title">Terms of Service (Pre-Launch Showcase)</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close Terms of Service dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <h3>1. Informational Pre-Launch Website</h3>
+      <p>This website is operated by Dronamate Private Limited as a pre-launch informational showcase for DronaMate ("Your training partner"). The platform and AI-powered video analysis engine are currently in active development.</p>
+      <h3>2. Illustrative Previews &amp; Roadmap</h3>
+      <p>Sample dashboard mockups, example player figures, layout screenshots, and roadmap items displayed on this site are representative and illustrative only. They do not represent live scoring data, guaranteed launch dates, or binding feature commitments.</p>
+      <h3>3. Intellectual Property</h3>
+      <p>The DronaMate name, tagline, logo artwork, and site content belong to Dronamate Private Limited and may not be copied or misrepresented without permission.</p>
+      <h3>4. Voluntary Survey Participation</h3>
+      <p>Submitting survey feedback is completely voluntary and does not create a commercial contract, paid subscription, or obligation of beta selection.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn--navy btn--sm" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/survey.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Survey Admin Inbox | DronaMate</title>
+  <link rel="icon" type="image/png" href="assets/images/dronamate-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-inbox-body">
+  <div class="admin-shell">
+    <!-- Compact Sticky Top Bar -->
+    <header class="admin-topbar">
+      <div class="admin-topbar-brand">
+        <img
+          src="assets/images/dronamate-logo.png"
+          alt="DronaMate"
+          width="1104"
+          height="953"
+          class="admin-brand-logo"
+        >
+        <h1 class="admin-topbar-title">Survey Admin Inbox</h1>
+      </div>
+
+      <div class="admin-topbar-controls">
+        <div class="admin-search-wrap">
+          <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="admin-control admin-search-input"
+            placeholder="Search by name..."
+            aria-label="Search respondents by name"
+          >
+        </div>
+
+        <select id="role-filter" class="admin-control admin-role-select" aria-label="Filter by role">
+          <option value="">All Roles</option>
+          <option value="Batsman">Batsman</option>
+          <option value="Bowler">Bowler</option>
+          <option value="All-Rounder">All-Rounder</option>
+          <option value="Coach / Academy">Coach / Academy</option>
+          <option value="Parent / Other">Parent / Other</option>
+        </select>
+
+        <button type="button" id="refresh-btn" class="admin-refresh-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Master-Detail Split Workspace -->
+    <div class="admin-workspace" id="admin-workspace">
+      <!-- Left Sidebar: Full Names Only + Optional Unread Dot -->
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="Survey respondents">
+        <div class="admin-sidebar-header">
+          <span>RESPONDENTS (<span id="respondent-count">0</span>)</span>
+        </div>
+        <div id="respondent-list" class="admin-respondent-list" role="list">
+          <p class="admin-sidebar-state">Loading respondents...</p>
+        </div>
+      </aside>
+
+      <!-- Right Detail Pane -->
+      <main class="admin-detail" id="admin-detail" aria-live="polite">
+        <button type="button" id="back-to-list-btn" class="admin-back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to List</span>
+        </button>
+
+        <div id="admin-detail-content" class="admin-detail-content">
+          <div class="admin-empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <p>Select a respondent from the sidebar to view their survey responses.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
